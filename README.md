@@ -10,7 +10,7 @@ docker compose up -d --build --wait
 
 Open http://localhost:3000. Run the same command again after changing any code, including the models.
 
-The backend reads and writes `data/`, which is not in git. On a new machine, copy that folder over first.
+The backend reads and writes `data/`, which is in git, so refreshing the data changes tracked files.
 
 ## Refresh the data
 

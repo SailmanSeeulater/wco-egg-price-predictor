@@ -1,0 +1,19 @@
+/* Each theme sets five colors; globals.css derives the rest from them. */
+:root {
+  color-scheme: light dark; /* follows the system until a theme is picked */
+  --surface: light-dark(#ffffff, #191919);
+  --text: light-dark(#191919, #efefef);
+  --forecast: light-dark(#f47230, #e76624);
+  --cost: light-dark(#257de0, #338ced);
+}
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
+
+[data-theme="charcoal-mustard"] { color-scheme: dark; --surface: #26282b; --text: #f1eee6; --forecast: #e0a526; --cost: #7fb0d6; }
+[data-theme="slate-ice"] { color-scheme: dark; --surface: #27323f; --text: #eef4f8; --forecast: #62c6ea; --cost: #b9a8f5; }
+[data-theme="pine-apricot"] { color-scheme: dark; --surface: #18302a; --text: #f0f2ea; --forecast: #f4a266; --cost: #7cc4d8; }
+[data-theme="aubergine-lime"] { color-scheme: dark; --surface: #2c1f33; --text: #f3eef5; --forecast: #b5d63d; --cost: #e58fc0; }
+[data-theme="matcha-cream"] { color-scheme: light; --surface: #f8f3e3; --text: #2b3022; --forecast: #5d8a2f; --cost: #b5562f; }
+[data-theme="plum-blush"] { color-scheme: light; --surface: #fbeef0; --text: #331c2c; --forecast: #a83a80; --cost: #2f7d8c; }
+[data-theme="cobalt-fog"] { color-scheme: light; --surface: #eef1f5; --text: #1a2233; --forecast: #2a5bd7; --cost: #c2571a; }
+[data-theme="brick-linen"] { color-scheme: light; --surface: #f5f0ea; --text: #2c2320; --forecast: #b8432f; --cost: #2f7489; }

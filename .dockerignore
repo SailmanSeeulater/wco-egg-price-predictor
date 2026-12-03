@@ -1,0 +1,5 @@
+*
+!*.py
+!schema.sql
+!pyproject.toml
+!uv.lock

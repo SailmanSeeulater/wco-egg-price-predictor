@@ -1,0 +1,50 @@
+# Ports are bound to this machine only. The page has no login, and anyone who can
+# open it can start a baseline run.
+services:
+  frontend:
+    build: web
+    environment:
+      DATABASE_URL: postgres://eggs:eggs@db:5432/eggs
+      BACKEND_URL: http://backend:8000
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  backend:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://eggs:eggs@db:5432/eggs
+    ports:
+      - "127.0.0.1:8000:8000" # for `npm run dev`
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: python -c "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/health')"
+      interval: 5s
+      start_period: 120s # the first run has to finish
+    restart: unless-stopped
+
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: eggs
+      POSTGRES_PASSWORD: eggs
+      POSTGRES_DB: eggs
+    ports:
+      - "127.0.0.1:5439:5432" # for `npm run dev`
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: pg_isready -U eggs
+      interval: 2s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  db:
